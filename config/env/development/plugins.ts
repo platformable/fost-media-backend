@@ -1,6 +1,6 @@
 export default ({ env }) => ({
   // ...
-  upload: {
+  /* upload: {
     config: {
       provider: "aws-s3",
       providerOptions: {
@@ -23,6 +23,28 @@ export default ({ env }) => ({
         uploadStream: {},
         delete: {},
       },
+    },
+  }, */
+  upload: {
+    config: {
+      provider: "aws-s3",
+      providerOptions: {
+        baseUrl: env("OVH_BASE_URL"),
+        rootPath: "fost-media",
+        s3Options: {
+          credentials: {
+            accessKeyId: env("OVH_ACCESS_KEY"),
+            secretAccessKey: env("OVH_SECRET_KEY"),
+          },
+          endpoint: env("OVH_ENDPOINT"),
+          region: env("OVH_REGION"),
+          params: {
+            Bucket: env("OVH_BUCKET"),
+            ACL: "public-read",
+          },
+        },
+      },
+      actionOptions: { upload: {}, uploadStream: {}, delete: {} },
     },
   },
   email: {

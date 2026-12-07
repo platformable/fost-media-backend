@@ -5,25 +5,22 @@ export default ({ env }) => {
       config: {
         provider: "aws-s3",
         providerOptions: {
+          baseUrl: env("OVH_BASE_URL"),
           rootPath: "fost-media",
           s3Options: {
-            //endpoint: "https://nyc3.digitaloceanspaces.com",
-            endpoint: "https://ams3.digitaloceanspaces.com",
-            region: "us-east-1",
             credentials: {
-              accessKeyId: process.env.DO_SPACES_KEY,
-              secretAccessKey: process.env.DO_SPACES_SECRET,
+              accessKeyId: env("OVH_ACCESS_KEY"),
+              secretAccessKey: env("OVH_SECRET_KEY"),
+            },
+            endpoint: env("OVH_ENDPOINT"),
+            region: env("OVH_REGION"),
+            params: {
+              Bucket: env("OVH_BUCKET"),
+              ACL: "public-read",
             },
           },
-          params: {
-            Bucket: process.env.DO_SPACES_BUCKET,
-          },
         },
-        actionOptions: {
-          upload: {},
-          uploadStream: {},
-          delete: {},
-        },
+        actionOptions: { upload: {}, uploadStream: {}, delete: {} },
       },
     },
     email: {
