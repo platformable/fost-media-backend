@@ -80,6 +80,12 @@
       "relation": "manyToMany",
       "target": "api::ad.ad",
       "mappedBy": "Ad"
+    },
+    "Tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "posts"
     }
   }
 }
