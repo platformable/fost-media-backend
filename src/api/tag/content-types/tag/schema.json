@@ -19,6 +19,18 @@
       "relation": "manyToMany",
       "target": "api::post.post",
       "mappedBy": "Tags"
+    },
+    "industries": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::industry.industry",
+      "mappedBy": "Tags"
+    },
+    "events": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::event.event",
+      "mappedBy": "Tags"
     }
   }
 }

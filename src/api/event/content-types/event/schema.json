@@ -17,6 +17,9 @@
     "Date": {
       "type": "date"
     },
+    "EndDate": {
+      "type": "date"
+    },
     "Event_url": {
       "type": "string"
     },
@@ -29,6 +32,12 @@
         "videos",
         "audios"
       ]
+    },
+    "Tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "events"
     }
   }
 }
