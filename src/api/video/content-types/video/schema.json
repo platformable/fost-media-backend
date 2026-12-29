@@ -16,6 +16,11 @@
     },
     "Video_url": {
       "type": "string"
+    },
+    "Author": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::author.author"
     }
   }
 }
